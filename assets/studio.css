@@ -1,0 +1,55 @@
+/* Photo studio — only what the shared kit doesn't already cover. */
+
+h2.sep { margin-top:26px; padding-top:18px; border-top:1px solid var(--line); }
+
+/* file drop area */
+.drop { border:2px dashed var(--line-2); border-radius:var(--radius); padding:20px; text-align:center; background:var(--surface-2); }
+.drop.over { border-color:var(--tool); background:color-mix(in srgb,var(--tool) 8%,var(--surface)); }
+.drop input[type=file] { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+.file-btn { display:inline-block; }
+.drop input[type=file]:focus-visible + .drophint { outline:2px solid var(--tool); outline-offset:3px; border-radius:6px; }
+.drophint { margin:10px 0 0; font-size:.82rem; color:var(--ink-3); }
+
+/* loaded photos */
+.shots { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.shots li { display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:9px; padding:7px 9px; background:var(--surface); }
+.shots li.on { border-color:var(--tool); background:color-mix(in srgb,var(--tool) 7%,var(--surface)); }
+.shots canvas { width:46px; height:46px; border-radius:6px; border:1px solid var(--line); background:var(--surface-2); flex:none; object-fit:contain; }
+.shots .pick { flex:1; min-width:0; text-align:left; font:inherit; font-size:.85rem; cursor:pointer; background:none; border:0; color:var(--ink); padding:0; }
+.shots .pick b { display:block; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.shots .pick span { font-size:.75rem; color:var(--ink-3); font-family:var(--mono); }
+.shots .kill { font:inherit; cursor:pointer; border:1px solid var(--line-2); background:var(--surface); color:var(--ink-3); border-radius:7px; width:28px; height:28px; line-height:1; flex:none; }
+.shots .kill:hover { color:var(--bad); border-color:var(--bad); }
+.empty { font-size:.84rem; color:var(--ink-3); margin:12px 0 0; }
+
+/* colour swatches */
+.swatches { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.sw { width:34px; height:34px; border-radius:8px; border:1px solid var(--line-2); cursor:pointer; padding:0; background-color:var(--c); }
+.sw[data-bg="#ffffff"] { background:#fff; } .sw[data-bg="#f4ece1"] { background:#f4ece1; }
+.sw[data-bg="#ebeae7"] { background:#ebeae7; } .sw[data-bg="#e3d6c7"] { background:#e3d6c7; }
+.sw[data-bg="#23211f"] { background:#23211f; }
+.sw[aria-pressed=true] { outline:2px solid var(--tool); outline-offset:2px; }
+input[type=color] { width:34px; height:34px; padding:2px; border:1px solid var(--line-2); border-radius:8px; background:var(--surface); cursor:pointer; }
+
+/* ranges + checkboxes */
+input[type=range] { width:100%; accent-color:var(--tool); }
+.check { display:flex; align-items:center; gap:8px; font-size:.86rem; color:var(--ink-2); font-weight:500; cursor:pointer; }
+.check input { accent-color:var(--tool); width:16px; height:16px; }
+.field > .hint { display:block; margin:6px 0 0; font-size:.78rem; color:var(--ink-3); font-weight:400; }
+
+/* export presets */
+.presets { display:flex; flex-direction:column; gap:7px; }
+.presets label { display:flex; align-items:baseline; gap:8px; font-size:.86rem; color:var(--ink-2); cursor:pointer; }
+.presets em { font-style:normal; font-size:.75rem; color:var(--ink-3); }
+
+/* preview stage */
+.previewtabs { margin-bottom:12px; }
+.stage { background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); padding:12px; display:flex; align-items:center; justify-content:center; min-height:180px; }
+.stage canvas { max-width:100%; max-height:52vh; height:auto; border-radius:4px; box-shadow:var(--shadow); display:none; }
+.stage canvas.live { display:block; }
+.stage.has-photo .stagehint { display:none; }
+.stagehint { margin:0; font-size:.85rem; color:var(--ink-3); text-align:center; }
+.status { margin:12px 0 0; font-size:.83rem; color:var(--ink-2); min-height:1.3em; }
+.status.bad { color:var(--bad); }
+
+@media print { .drop,.shots .kill,.previewtabs { display:none; } }

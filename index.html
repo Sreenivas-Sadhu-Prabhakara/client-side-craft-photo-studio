@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- default-src 'none' plus connect-src 'none' is the product promise in enforceable
+       form: this page has no way to open a network connection, so no photo can leave
+       the device even if a future edit tried. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Client-side craft photo studio · Open MSME</title>
+  <meta name="description" content="Remove the background, place your craft on a clean marketplace backdrop, add a scale bar and export square and lifestyle crops in a batch — entirely in your browser. No upload, no account, no per-image fee.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Client-side craft photo studio · Open MSME">
+  <meta property="og:description" content="Marketplace-ready product photos from phone shots — background removal, consistent backdrop, scale reference and batch crops, all in the browser with no upload.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/studio.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">craft photo studio</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Craft &amp; handmade · India &amp; Philippines</div>
+        <h1>Client-side craft photo studio</h1>
+        <p class="lede">Turn phone shots into marketplace-ready product photos: lift the product off its backdrop, drop it on a clean backdrop of your choice, add a scale bar, and export square and lifestyle crops for the whole batch.</p>
+        <div class="who">
+          <span class="pill">Any artisan with a phone</span>
+          <span class="pill reg">No upload · nothing leaves this browser</span>
+          <span class="pill">No per-image fee</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card">
+          <h2>1 · Your photos</h2>
+
+          <div class="drop" id="drop">
+            <label class="btn primary file-btn" for="files">Choose photos</label>
+            <input type="file" id="files" accept="image/*" multiple>
+            <p class="drophint">or drag photos here · up to 12 at a time · they stay on this device</p>
+          </div>
+          <ul class="shots" id="shots"></ul>
+          <p class="empty" id="empty">No photos loaded yet. Shoot your piece against a plain sheet, cloth or wall — the plainer the backdrop, the cleaner the cutout.</p>
+
+          <h2 class="sep">2 · Cutout</h2>
+          <div class="field">
+            <label>Backdrop handling</label>
+            <div class="seg" role="group" aria-label="Backdrop handling">
+              <button type="button" data-mode="cut" aria-pressed="true">Remove background</button>
+              <button type="button" data-mode="keep" aria-pressed="false">Keep photo as shot</button>
+            </div>
+          </div>
+          <div id="cutopts">
+            <div class="field">
+              <label for="tolerance">Backdrop tolerance <span class="hint"><output id="tolerance-out">14</output>%</span></label>
+              <input type="range" id="tolerance" min="0" max="45" step="1" value="14">
+              <p class="hint">How different from the corners a pixel may be and still count as backdrop. Raise it if backdrop remains; lower it if the product is being eaten.</p>
+            </div>
+            <div class="field">
+              <label for="feather">Edge softness <span class="hint"><output id="feather-out">2</output> px</span></label>
+              <input type="range" id="feather" min="0" max="8" step="1" value="2">
+            </div>
+          </div>
+
+          <h2 class="sep">3 · Backdrop &amp; framing</h2>
+          <div class="field">
+            <label>Backdrop colour</label>
+            <div class="swatches" role="group" aria-label="Backdrop colour">
+              <button type="button" class="sw" data-bg="#ffffff" aria-pressed="true" aria-label="Pure white" title="Pure white"></button>
+              <button type="button" class="sw" data-bg="#f4ece1" aria-pressed="false" aria-label="Warm linen" title="Warm linen"></button>
+              <button type="button" class="sw" data-bg="#ebeae7" aria-pressed="false" aria-label="Soft grey" title="Soft grey"></button>
+              <button type="button" class="sw" data-bg="#e3d6c7" aria-pressed="false" aria-label="Clay" title="Clay"></button>
+              <button type="button" class="sw" data-bg="#23211f" aria-pressed="false" aria-label="Charcoal" title="Charcoal"></button>
+              <input type="color" id="bgcustom" value="#ffffff" aria-label="Custom backdrop colour">
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="pad">Margin <span class="hint"><output id="pad-out">8</output>%</span></label>
+              <input type="range" id="pad" min="0" max="25" step="1" value="8">
+            </div>
+            <div class="field">
+              <label for="shadow">Contact shadow</label>
+              <label class="check"><input type="checkbox" id="shadow" checked> Soft shadow under the piece</label>
+            </div>
+          </div>
+
+          <h2 class="sep">4 · Scale reference</h2>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="usescale"> Draw a scale bar on the photo</label>
+            <p class="hint">Buyers cannot tell a 6 cm bowl from a 26 cm bowl. Measure the widest point of the piece and type it here.</p>
+          </div>
+          <div class="field">
+            <label for="realmm">Real width of the piece</label>
+            <div class="inp has-suf">
+              <input type="number" id="realmm" min="1" step="1" inputmode="numeric" value="120">
+              <span class="suf">mm</span>
+            </div>
+          </div>
+
+          <h2 class="sep">5 · Export</h2>
+          <div class="field">
+            <label>Sizes</label>
+            <div class="presets" id="presets"></div>
+          </div>
+          <div class="field">
+            <label for="format">File format</label>
+            <select id="format">
+              <option value="image/jpeg">JPEG — smaller, for listings</option>
+              <option value="image/png">PNG — larger, keeps hard edges</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card sticky">
+          <h2>Preview</h2>
+          <div class="seg previewtabs" id="previewtabs" role="group" aria-label="Preview size"></div>
+          <div class="stage">
+            <canvas id="preview" width="600" height="600"></canvas>
+            <p class="stagehint" id="stagehint">Load a photo to see the result.</p>
+          </div>
+          <div class="btnrow">
+            <button class="btn primary" id="export-one" type="button" disabled>Export this photo</button>
+            <button class="btn ghost" id="export-all" type="button" disabled>Export all photos</button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Everything happens inside this page. Your photos are decoded by the browser, drawn to a canvas, and read back pixel by pixel — there is no server, no upload and no account, and the page's content security policy blocks network connections outright. Close the tab and nothing remains.</p>
+        <p><strong>The cutout</strong> works the way a studio backdrop does. The tool takes the median colour of each of the four corners as its idea of "backdrop", then floods inwards from the edges of the frame, marking every pixel that is both close enough to one of those colours and <em>connected to the edge</em>. That connectivity rule matters: a white highlight inside a pot, or the gaps in a basket's weave, are not reachable from the frame edge, so they stay part of the product instead of being punched into holes. The mask is then blurred and inverted so the cutout has a soft edge rather than a scissor line.</p>
+        <p><strong>The framing</strong> is what makes a shop look like one shop. The product's bounding box is measured from the cutout, then scaled to fill the frame while keeping a fixed margin — the same share of the frame on every photo — and centred. A small piece and a large piece shot from different distances come out the same size in the grid.</p>
+        <p><strong>The scale bar</strong> converts the width you measured into pixels per millimetre for the rendered frame, then draws the longest ruler-friendly length (1, 2 or 5 × a power of ten) that fits in about a third of the frame width — 2 cm, 5 cm, 10 cm, and so on.</p>
+        <p><strong>Export</strong> renders each selected photo at each selected size and saves it straight from the canvas. Square 1:1 is the main marketplace image; 4:5 is what a feed crops to; 16:9 suits a shop banner. Your browser may ask once for permission to save several files.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p><strong>This is colour-based background removal, not an AI matting model.</strong> It separates a product from a <em>plain, contrasting</em> backdrop — a sheet, a cloth, a painted wall, a sweep of paper. It cannot cut a product out of a cluttered room, and it will struggle where the product is close in colour to the backdrop (a cream shawl on a cream sheet) or where edges are fine and wispy (loose fibre, frizzy wool, hair, tulle). For those, shoot against a contrasting backdrop or use <em>Keep photo as shot</em>, which still gives you consistent crops.</p>
+          <p>The connectivity rule cuts both ways. A hole that goes right through a piece — the middle of a bangle, the gap under a basket handle — is enclosed by the product, so it keeps the backdrop it was photographed against instead of taking on the new backdrop colour. Shoot ring-shaped pieces against a sheet close in colour to the backdrop you plan to export onto.</p>
+          <p>Photos are scaled down to 2000 px on the long edge when loaded, which is the largest size this tool exports. EXIF orientation is respected, so photos shot sideways come in upright.</p>
+          <p>The contact shadow is a soft ellipse drawn under the product, not a physically traced silhouette — it reads as contact on a shelf or table without pretending to be real lighting.</p>
+          <p>The scale bar is only as accurate as the width you type, and assumes the widest point of the piece is what the cutout's bounding box measures — that is, the piece is shot square-on, not at an angle.</p>
+          <p>Transparency is only kept in PNG exports. JPEG has no alpha channel, so a JPEG always carries the backdrop colour you picked.</p>
+          <p>Up to 12 photos are held at a time, because every photo stays in this tab's memory.</p>
+        </details>
+
+        <div class="note">A photo tool, not a photo editor: there is no retouching, colour grading, or object removal here. Check that the colour in the export matches the piece in daylight before you list it — a cutout cannot fix a wrong-coloured photo.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/photomath.js"></script>
+  <script src="assets/studio.js"></script>
+</body>
+</html>
